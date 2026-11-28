@@ -14,5 +14,18 @@
 package numberprograms;
 
 public class BuzzNumber {
+	
+	public static void main(String[] args) {
+        int num = 27;
 
+        BuzzNumber obj = new BuzzNumber();
+        boolean result = obj.isBuzzNumber(num);
+
+        System.out.println("Input: " + num);
+        System.out.println("Output: " + result);
+    }
+
+	public boolean isBuzzNumber(int num) {
+        return (num % 7 == 0) || (Math.abs(num) % 10 == 7);
+    }
 }
