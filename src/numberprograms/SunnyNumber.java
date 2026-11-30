@@ -14,5 +14,26 @@
 package numberprograms;
 
 public class SunnyNumber {
+	
+	public static void main(String[] args) {
+        int num = 80;
+
+        SunnyNumber obj = new SunnyNumber();
+        boolean result = obj.isSunnyNumber(num);
+
+        System.out.println("Input: " + num);
+        System.out.println("Output: " + result);
+    }
+	
+	public boolean isSunnyNumber(int num) {
+        if (num <= 0) {
+            return false; 
+        }
+
+        long nextNumber = (long) num + 1;
+        long sqrt = (long) Math.sqrt(nextNumber);
+
+        return (sqrt * sqrt) == nextNumber;
+    }
 
 }
