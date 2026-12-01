@@ -14,5 +14,30 @@
 package numberprograms;
 
 public class DuckNumber {
+	
+	public static void main(String[] args) {
+        int num = 1024;
+
+        DuckNumber obj = new DuckNumber();
+        boolean result = obj.isDuckNumber(num);
+
+        System.out.println("Input: " + num);
+        System.out.println("Output: " + result);
+    }
+	
+	public boolean isDuckNumber(int num) {
+        if (num <= 0) {
+            return false; 
+        }
+
+        while (num > 0) {
+            if (num % 10 == 0) {
+                return true; 
+            }
+            num /= 10; 
+        }
+
+        return false;
+    }
 
 }
