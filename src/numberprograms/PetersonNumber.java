@@ -14,5 +14,40 @@
 package numberprograms;
 
 public class PetersonNumber {
+	
+	public static void main(String[] args) {
+        int num = 145;
+
+        PetersonNumber obj = new PetersonNumber();
+        boolean result = obj.isPetersonNumber(num);
+
+        System.out.println("Input: " + num);
+        System.out.println("Output: " + result);
+    }
+	
+	public boolean isPetersonNumber(int num) {
+        if (num <= 0) {
+            return false; 
+        }
+
+        int original = num;
+        int sum = 0;
+
+        while (num > 0) {
+            int digit = num % 10;    
+            sum += factorial(digit); 
+            num /= 10;               
+        }
+
+        return sum == original;
+    }
+	
+	private int factorial(int digit) {
+        int fact = 1;
+        for (int i = 1; i <= digit; i++) {
+            fact *= i;
+        }
+        return fact;
+    }
 
 }
