@@ -16,4 +16,35 @@ package numberprograms;
 
 public class SecondLargestDigit {
 
+	public static void main(String[] args) {
+        int num = 58294;
+
+        SecondLargestDigit obj = new SecondLargestDigit();
+        int result = obj.findSecondLargestDigit(num);
+
+        System.out.println("Input: " + num);
+        System.out.println("Second Largest Digit: " + result);
+    }
+	
+	public int findSecondLargestDigit(int num) {
+        num = Math.abs(num);
+
+        int largest = -1;
+        int secondLargest = -1;
+
+        while (num > 0) {
+            int digit = num % 10; 
+
+            if (digit > largest) {
+                secondLargest = largest;
+                largest = digit;
+            } else if (digit < largest && digit > secondLargest) {
+                secondLargest = digit;
+            }
+
+            num /= 10; 
+        }
+
+        return secondLargest;
+    }
 }
