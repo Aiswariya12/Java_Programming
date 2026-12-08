@@ -14,4 +14,36 @@ package numberprograms;
 
 public class LargestDigit {
 
+	public static void main(String[] args) {
+        int num = 58294;
+
+        LargestDigit obj = new LargestDigit();
+        int result = obj.findLargestDigit(num);
+
+        System.out.println("Input: " + num);
+        System.out.println("Largest Digit: " + result);
+    }
+	
+	public int findLargestDigit(int num) {
+        num = Math.abs(num);
+
+        if (num == 0) {
+            return 0;
+        }
+
+        int maxDigit = 0;
+
+        while (num > 0) {
+            int digit = num % 10; 
+            if (digit > maxDigit) {
+                maxDigit = digit;
+            }
+            if (maxDigit == 9) {
+                break; 
+            }
+            num /= 10; 
+        }
+
+        return maxDigit;
+    }
 }
