@@ -14,5 +14,29 @@
 package numberprograms;
 
 public class GCDofTwoNumbers {
+	
+	public static void main(String[] args) {
+        int a = 48;
+        int b = 18;
+
+        GCDofTwoNumbers obj = new GCDofTwoNumbers();
+        long result = obj.findGCD(a, b);
+
+        System.out.println("Input: a = " + a + ", b = " + b);
+        System.out.println("GCD: " + result);
+    }
+	
+	public long findGCD(int a, int b) {
+        long num1 = Math.abs((long) a);
+        long num2 = Math.abs((long) b);
+
+        while (num2 != 0) {
+            long remainder = num1 % num2;
+            num1 = num2;
+            num2 = remainder;
+        }
+
+        return num1;
+    }
 
 }
