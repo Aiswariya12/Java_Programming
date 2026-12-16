@@ -15,4 +15,35 @@ package numberprograms;
 
 public class LCMofTwoNumbers {
 
+	public static void main(String[] args) {
+        int a = 12;
+        int b = 18;
+
+        LCMofTwoNumbers obj = new LCMofTwoNumbers();
+        long result = obj.findLCM(a, b);
+
+        System.out.println("Input: a = " + a + ", b = " + b);
+        System.out.println("LCM: " + result);
+    }
+	
+	public long findLCM(int a, int b) {
+        if (a == 0 || b == 0) {
+            return 0L; 
+        }
+
+        long num1 = Math.abs((long) a);
+        long num2 = Math.abs((long) b);
+        long gcd = findGCD(num1, num2);
+
+        return (num1 / gcd) * num2;
+    }
+	
+	private long findGCD(long a, long b) {
+        while (b != 0) {
+            long remainder = a % b;
+            a = b;
+            b = remainder;
+        }
+        return a;
+    }
 }
